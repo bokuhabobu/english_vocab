@@ -1,6 +1,6 @@
-# English to Easy English Vocabulary Book with QR User Sync
+# English / Easy English Vocabulary Book (EN / EN) with QR User Sync
 
-This is a web-based vocabulary book for learning English and Easy English.  
+This is a web-based vocabulary book for learning English and Easy English. The app is designed as an **EN / EN** vocabulary tool.  
 It is built with **HTML, CSS, and JavaScript**, and it can be hosted on **GitHub Pages**.
 
 This version supports **QR-code-based user identification**. Each QR code contains a unique `uid`, and users who open the same QR code can share the same vocabulary data across different devices.
@@ -27,7 +27,7 @@ https://your-username.github.io/your-repository/?uid=u_a8f3c21d20aa
 
 ## Main Features
 
-- English and Easy English vocabulary management
+- English / Easy English (EN / EN) vocabulary management
 - Add, edit, and delete words
 - QR-code-based user identification
 - Same QR code can share the same word list across devices

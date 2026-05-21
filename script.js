@@ -1,7 +1,7 @@
 "use strict";
 
 /*
-  English to Easy English Vocabulary Book
+  English / Easy English Vocabulary Book (EN / EN)
 
   Features:
   - Save words to Google Sheets cloud storage through Apps Script
@@ -265,8 +265,8 @@ function findDuplicateWord(english, german, ignoreId = null) {
 function showDuplicateWarning(duplicateWord) {
   const title = "Duplicate entry";
   const detail = duplicateWord
-    ? `This English–Easy English pair is already saved: "${duplicateWord.english}" / "${duplicateWord.german}".`
-    : "This English–Easy English pair is already saved.";
+    ? `This English–Easy English (EN) pair is already saved: "${duplicateWord.english}" / "${duplicateWord.german}".`
+    : "This English–Easy English (EN) pair is already saved.";
 
   if (elements.duplicateWarning) {
     elements.duplicateWarning.replaceChildren();
@@ -844,7 +844,7 @@ function createWordCard(word) {
   const isExpanded = getExpandedCardState(word.id);
 
   const englishButtonText = isEnglishHidden ? "Show EN" : "Hide EN";
-  const germanButtonText = isGermanHidden ? "Show Easy" : "Hide Easy";
+  const germanButtonText = isGermanHidden ? "Show Easy EN" : "Hide Easy EN";
 
   const englishButtonActive = isEnglishHidden ? "is-active" : "";
   const germanButtonActive = isGermanHidden ? "is-active" : "";
@@ -1245,7 +1245,7 @@ function handleFormSubmit(event) {
   const german = elements.germanInput.value.trim();
 
   if (!english || !german) {
-    alert("Please enter both English and Easy English.");
+    alert("Please enter both English and Easy English (EN).");
     return;
   }
 
