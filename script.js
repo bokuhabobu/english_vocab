@@ -1,7 +1,7 @@
 "use strict";
 
 /*
-  English / Easy English Vocabulary Book (EN / EN)
+  English / Meaning Vocabulary Book
 
   Features:
   - Save words to Google Sheets cloud storage through Apps Script
@@ -9,8 +9,8 @@
   - Add / edit / delete words
   - Auto-detect part of speech with simple JavaScript rules
   - Search / sort / filter
-  - Hide all English / Easy English
-  - Hide English / Easy English individually for each card
+  - Hide all English / Meaning
+  - Hide English / Meaning individually for each card
   - Flashcards
   - 4-choice quiz
   - Mistake review
@@ -60,22 +60,13 @@ const POS_OPTIONS = [
   "unknown"
 ];
 
-const LEVEL_OPTIONS = [
-  "A1",
-  "A2",
-  "B1",
-  "B2",
-  "C1",
-  "C2",
-  "unknown"
-];
 
 const CHECKLIST_KEYS = [
   "learned",
+  "new",
   "weak",
   "review",
-  "favorite",
-  "test"
+  "easy"
 ];
 
 let words = [];
@@ -139,7 +130,6 @@ const elements = {
   englishInput: $("#englishInput"),
   germanInput: $("#germanInput"),
   posInput: $("#posInput"),
-  levelInput: $("#levelInput"),
   memoInput: $("#memoInput"),
   correctCountInput: $("#correctCountInput"),
   wrongCountInput: $("#wrongCountInput"),
@@ -208,10 +198,10 @@ function makeId() {
 function defaultChecklist() {
   return {
     learned: false,
+    new: false,
     weak: false,
     review: false,
-    favorite: false,
-    test: false
+    easy: false
   };
 }
 
@@ -265,8 +255,8 @@ function findDuplicateWord(english, german, ignoreId = null) {
 function showDuplicateWarning(duplicateWord) {
   const title = "Duplicate entry";
   const detail = duplicateWord
-    ? `This English–Easy English (EN) pair is already saved: "${duplicateWord.english}" / "${duplicateWord.german}".`
-    : "This English–Easy English (EN) pair is already saved.";
+    ? `This English–Meaning pair is already saved: "${duplicateWord.english}" / "${duplicateWord.german}".`
+    : "This English–Meaning pair is already saved.";
 
   if (elements.duplicateWarning) {
     elements.duplicateWarning.replaceChildren();
@@ -310,17 +300,19 @@ function clearDuplicateWarning() {
 }
 
 function normalizeWord(word) {
+  const normalizedChecklist = defaultChecklist();
+
+  CHECKLIST_KEYS.forEach((key) => {
+    normalizedChecklist[key] = Boolean(word.checklist?.[key]);
+  });
+
   return {
     id: Number(word.id || makeId()),
     english: String(word.english || ""),
     german: String(word.german || ""),
     pos: POS_OPTIONS.includes(word.pos) ? word.pos : "unknown",
-    level: LEVEL_OPTIONS.includes(word.level) ? word.level : "unknown",
     memo: String(word.memo || ""),
-    checklist: {
-      ...defaultChecklist(),
-      ...(word.checklist || {})
-    },
+    checklist: normalizedChecklist,
     correctCount: Number(word.correctCount || 0),
     wrongCount: Number(word.wrongCount || 0),
     createdAt: word.createdAt || new Date().toISOString()
@@ -699,7 +691,7 @@ function autoDetectFormPOS(force = false) {
 }
 
 /* --------------------------------------------------
-   English / Easy English visibility
+   English / Meaning visibility
 -------------------------------------------------- */
 
 function getIndividualHiddenState(wordId) {
@@ -844,7 +836,7 @@ function createWordCard(word) {
   const isExpanded = getExpandedCardState(word.id);
 
   const englishButtonText = isEnglishHidden ? "Show EN" : "Hide EN";
-  const germanButtonText = isGermanHidden ? "Show Easy EN" : "Hide Easy EN";
+  const germanButtonText = isGermanHidden ? "Show Meaning" : "Hide Meaning";
 
   const englishButtonActive = isEnglishHidden ? "is-active" : "";
   const germanButtonActive = isGermanHidden ? "is-active" : "";
@@ -896,7 +888,6 @@ function createWordCard(word) {
 
       <div class="word-card-details ${isExpanded ? "" : "is-collapsed"}">
         <div class="badge-stack compact-left">
-          <span class="badge level-badge">${escapeHtml(word.level)}</span>
           <span class="badge pos-badge">${escapeHtml(word.pos)}</span>
         </div>
 
@@ -946,19 +937,6 @@ function populateFilterValuesFor(filterTypeElement, filterValueElement) {
 
   filterValueElement.innerHTML = "";
 
-  if (type === "level") {
-    filterValueElement.classList.remove("is-hidden");
-
-    filterValueElement.innerHTML = LEVEL_OPTIONS
-      .map((level) => `<option value="${level}">${level}</option>`)
-      .join("");
-
-    if (LEVEL_OPTIONS.includes(currentValue)) {
-      filterValueElement.value = currentValue;
-    }
-
-    return;
-  }
 
   if (type === "pos") {
     filterValueElement.classList.remove("is-hidden");
@@ -991,24 +969,12 @@ function populateQuizFilterValues() {
 
 function applyFilterPool(sourceWords, filterType, filterValue) {
   return sourceWords.filter((word) => {
-    if (filterType === "level") {
-      return word.level === filterValue;
-    }
-
     if (filterType === "pos") {
       return word.pos === filterValue;
     }
 
-    if (filterType === "weak") {
-      return Boolean(word.checklist.weak);
-    }
-
-    if (filterType === "review") {
-      return Boolean(word.checklist.review);
-    }
-
-    if (filterType === "favorite") {
-      return Boolean(word.checklist.favorite);
+    if (["learned", "new", "weak", "review", "easy"].includes(filterType)) {
+      return Boolean(word.checklist[filterType]);
     }
 
     if (filterType === "mistakes") {
@@ -1206,7 +1172,6 @@ function resetForm() {
   elements.form.reset();
 
   elements.posInput.value = "unknown";
-  elements.levelInput.value = "unknown";
   elements.correctCountInput.value = 0;
   elements.wrongCountInput.value = 0;
 
@@ -1224,7 +1189,6 @@ function fillFormForEdit(word) {
   elements.englishInput.value = word.english;
   elements.germanInput.value = word.german;
   elements.posInput.value = word.pos;
-  elements.levelInput.value = word.level;
   elements.memoInput.value = word.memo;
   elements.correctCountInput.value = word.correctCount;
   elements.wrongCountInput.value = word.wrongCount;
@@ -1245,7 +1209,7 @@ function handleFormSubmit(event) {
   const german = elements.germanInput.value.trim();
 
   if (!english || !german) {
-    alert("Please enter both English and Easy English (EN).");
+    alert("Please enter both English and Meaning.");
     return;
   }
 
@@ -1265,7 +1229,6 @@ function handleFormSubmit(event) {
     english,
     german,
     pos: elements.posInput.value || detectPartOfSpeech(english, german),
-    level: elements.levelInput.value,
     memo: elements.memoInput.value.trim(),
     checklist: readChecklistFromForm(),
     correctCount: Math.max(0, Number(elements.correctCountInput.value || 0)),
@@ -1550,7 +1513,6 @@ function renderFlashcard() {
       </h2>
 
       <div class="mini-meta">
-        <span class="badge level-badge">${escapeHtml(word.level)}</span>
         <span class="badge pos-badge">${escapeHtml(word.pos)}</span>
       </div>
     </div>
@@ -1653,9 +1615,7 @@ function buildQuizOptions(targetWord, direction) {
       .map((word) => {
         let priority = 1;
 
-        if (word.pos === targetWord.pos && word.level === targetWord.level) {
-          priority = 3;
-        } else if (word.pos === targetWord.pos || word.level === targetWord.level) {
+        if (word.pos === targetWord.pos) {
           priority = 2;
         }
 
@@ -1764,7 +1724,6 @@ function nextQuizQuestion() {
     </h2>
 
     <div class="mini-meta">
-      <span class="badge level-badge">${escapeHtml(targetWord.level)}</span>
       <span class="badge pos-badge">${escapeHtml(targetWord.pos)}</span>
     </div>
   `;

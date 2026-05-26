@@ -1,6 +1,6 @@
-# English / Easy English Vocabulary Book (EN / EN) with QR User Sync
+# English / Meaning Vocabulary Book with QR User Sync
 
-This is a web-based vocabulary book for learning English and Easy English. The app is designed as an **EN / EN** vocabulary tool.  
+This is a web-based vocabulary book for learning English and Meaning. The app is designed as an **English / Meaning** vocabulary tool.  
 It is built with **HTML, CSS, and JavaScript**, and it can be hosted on **GitHub Pages**.
 
 This version supports **QR-code-based user identification**. Each QR code contains a unique `uid`, and users who open the same QR code can share the same vocabulary data across different devices.
@@ -27,15 +27,14 @@ https://your-username.github.io/your-repository/?uid=u_a8f3c21d20aa
 
 ## Main Features
 
-- English / Easy English (EN / EN) vocabulary management
+- English / Meaning vocabulary management
 - Add, edit, and delete words
 - QR-code-based user identification
 - Same QR code can share the same word list across devices
 - Google Sheets cloud synchronization
 - localStorage cache for local backup
 - Automatic Part of Speech classification while typing
-- CEFR level support: A1, A2, B1, B2, C1, C2
-- Hide English / Hide Easy English modes
+- Hide English / Hide Meaning modes
 - Individual Hide / Show controls for each word
 - Compact word card layout
 - Flashcard practice
@@ -449,7 +448,7 @@ Add a word:
 
 ```text
 English: apple
-Easy English: a simple word for a fruit
+Meaning: a simple word for a fruit
 ```
 
 ---
@@ -474,8 +473,7 @@ Open the **Add** tab and enter:
 
 ```text
 English
-Easy English
-CEFR Level
+Meaning
 Memo
 Checklist
 ```
@@ -494,9 +492,9 @@ You can:
 
 - search words
 - hide English
-- hide Easy English
+- hide Meaning
 - hide both
-- show individual English or Easy English
+- show individual English or Meaning
 - open compact cards
 - edit words
 - delete words
@@ -512,13 +510,13 @@ The Cards tab allows flashcard practice.
 
 Available options:
 
-- English → Easy English
-- Easy English → English
+- English → Meaning
+- Meaning → English
 - Created order
 - A-Z
 - Z-A
 - Random
-- Filters by CEFR level, Part of Speech, Weak, Review, Favorite, Mistakes
+- Filters by Part of Speech, Learned, New, Weak, Review, Easy, Mistakes
 
 ---
 
@@ -528,13 +526,13 @@ The Quiz tab creates 4-choice questions from saved words.
 
 Available options:
 
-- English → Easy English
-- Easy English → English
+- English → Meaning
+- Meaning → English
 - Created order
 - A-Z
 - Z-A
 - Random
-- Filters by CEFR level, Part of Speech, Weak, Review, Favorite, Mistakes
+- Filters by Part of Speech, Learned, New, Weak, Review, Easy, Mistakes
 
 ---
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>English / Easy English Vocabulary Book (EN / EN)</title>
+  <title>English / Meaning Vocabulary Book</title>
 
   <link rel="stylesheet" href="style.css?v=en-en-20260522" />
 </head>
@@ -13,7 +13,7 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="header-title">
-        <h1>Vocabulary (EN / EN)</h1>
+        <h1>Vocabulary (English / Meaning)</h1>
         <div class="header-meta">
           <div id="wordSummary" class="summary-pill">0 words</div>
           <div id="currentUserBadge" class="user-pill">QR User: default</div>
@@ -36,13 +36,13 @@
             id="searchInput"
             class="input"
             type="search"
-            placeholder="Search English / Easy English"
+            placeholder="Search English / Meaning"
           />
 
           <select id="visibilitySelect" class="select" aria-label="Word visibility">
             <option value="show-all">Show all</option>
             <option value="hide-english">Hide all English</option>
-            <option value="hide-german">Hide all Easy English</option>
+            <option value="hide-german">Hide all Meaning</option>
             <option value="hide-both">Hide both</option>
           </select>
 
@@ -56,11 +56,12 @@
 
           <select id="filterType" class="select" aria-label="Filter type">
             <option value="all">All</option>
-            <option value="level">CEFR Level</option>
             <option value="pos">Part of Speech</option>
+            <option value="learned">Learned</option>
+            <option value="new">New</option>
             <option value="weak">Weak</option>
             <option value="review">Review</option>
-            <option value="favorite">Favorite</option>
+            <option value="easy">Easy</option>
             <option value="mistakes">Mistakes</option>
           </select>
 
@@ -86,13 +87,13 @@
         <div class="mode-card card">
           <h2>Flashcards</h2>
           <p class="muted-text">
-            Practice words in both directions: English to Easy English (EN) or Easy English (EN) to English.
+            Practice words in both directions: English to Meaning or Meaning to English.
           </p>
 
           <div class="study-control-grid">
             <select id="cardDirection" class="select" aria-label="Flashcard direction">
-              <option value="en-de">English → Easy English (EN)</option>
-              <option value="de-en">Easy English (EN) → English</option>
+              <option value="en-de">English → Meaning</option>
+              <option value="de-en">Meaning → English</option>
             </select>
 
             <select id="cardSortSelect" class="select" aria-label="Flashcard sort">
@@ -105,11 +106,12 @@
 
             <select id="cardFilterType" class="select" aria-label="Flashcard filter type">
               <option value="all">All</option>
-              <option value="level">CEFR Level</option>
               <option value="pos">Part of Speech</option>
+              <option value="learned">Learned</option>
+              <option value="new">New</option>
               <option value="weak">Weak</option>
               <option value="review">Review</option>
-              <option value="favorite">Favorite</option>
+              <option value="easy">Easy</option>
               <option value="mistakes">Mistakes</option>
             </select>
 
@@ -141,8 +143,8 @@
 
           <div class="study-control-grid">
             <select id="quizDirection" class="select" aria-label="Quiz direction">
-              <option value="en-de">English → Easy English (EN)</option>
-              <option value="de-en">Easy English (EN) → English</option>
+              <option value="en-de">English → Meaning</option>
+              <option value="de-en">Meaning → English</option>
             </select>
 
             <select id="quizSortSelect" class="select" aria-label="Quiz sort">
@@ -155,11 +157,12 @@
 
             <select id="quizFilterType" class="select" aria-label="Quiz filter type">
               <option value="all">All</option>
-              <option value="level">CEFR Level</option>
               <option value="pos">Part of Speech</option>
+              <option value="learned">Learned</option>
+              <option value="new">New</option>
               <option value="weak">Weak</option>
               <option value="review">Review</option>
-              <option value="favorite">Favorite</option>
+              <option value="easy">Easy</option>
               <option value="mistakes">Mistakes</option>
             </select>
 
@@ -196,7 +199,7 @@
           <h2 id="formTitle">Add new word</h2>
 
           <p>
-            Enter an English word or phrase and its Easy English (EN) meaning. Part of speech is suggested automatically and can still be edited manually.
+            Enter an English word or phrase and its meaning. Part of speech is suggested automatically and can still be edited manually.
           </p>
 
           <p id="duplicateWarning" class="form-warning is-hidden" role="alert" aria-live="polite" hidden style="display: none;"></p>
@@ -215,7 +218,7 @@
             </div>
 
             <div class="field">
-              <label for="germanInput">Easy English (EN)</label>
+              <label for="germanInput">Meaning</label>
               <input
                 id="germanInput"
                 class="input"
@@ -242,19 +245,6 @@
               </select>
             </div>
 
-            <div class="field">
-              <label for="levelInput">CEFR Level</label>
-
-              <select id="levelInput" class="select">
-                <option value="A1">A1</option>
-                <option value="A2">A2</option>
-                <option value="B1">B1</option>
-                <option value="B2">B2</option>
-                <option value="C1">C1</option>
-                <option value="C2">C2</option>
-                <option value="unknown" selected>unknown</option>
-              </select>
-            </div>
 
             <div class="field">
               <label for="correctCountInput">Correct Count</label>
@@ -288,6 +278,11 @@
                 </label>
 
                 <label class="check-item">
+                  <input id="check-new" type="checkbox" />
+                  new
+                </label>
+
+                <label class="check-item">
                   <input id="check-weak" type="checkbox" />
                   weak
                 </label>
@@ -298,13 +293,8 @@
                 </label>
 
                 <label class="check-item">
-                  <input id="check-favorite" type="checkbox" />
-                  favorite
-                </label>
-
-                <label class="check-item">
-                  <input id="check-test" type="checkbox" />
-                  test
+                  <input id="check-easy" type="checkbox" />
+                  easy
                 </label>
               </div>
             </div>
